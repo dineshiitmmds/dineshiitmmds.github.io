@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinesh Parthasarathy</title>
+<meta name="description" content="Photography portfolio of Dinesh Parthasarathy with three drone films inside a still photo collage on white. Click a photo to view it large. A research page explains three papers, with microscope movies and an animation about the protein IHF. Menu panels hold favourite music, food and films, a news story and a National Geographic feature, and social links sit at the bottom.">
+<style>
+:root{--bg:#fff;--ink:#000;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:12px/1.4 Inter,Helvetica,Arial,sans-serif}
+button,a{font:inherit;color:inherit}
+nav{position:fixed;inset:0 0 auto 0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:16px 10px 12px;background:var(--bg)}
+nav button{background:none;border:0;border-top:1px solid var(--ink);padding-top:5px;text-align:left;cursor:pointer}
+nav button:hover,nav button[aria-expanded=true]{border-top-width:4px;padding-top:2px}
+main{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:20px;padding:60px 20px;overflow:hidden;align-items:center;grid-auto-flow:row dense}
+figure{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;container-type:size}
+figure img{display:block;cursor:zoom-in;width:min(calc(var(--s)*100cqw),calc(var(--s)*100cqh*var(--r)));aspect-ratio:var(--r);}
+figure.tall{grid-row:span 2;aspect-ratio:auto;align-self:stretch}
+@media(max-width:700px){main{grid-template-columns:repeat(2,1fr);gap:14px;padding:60px 14px 40px}}
+aside{position:fixed;z-index:4;top:46px;right:10px;width:min(360px,calc(100% - 20px));max-height:calc(100vh - 60px);overflow:auto;background:var(--bg);border:1px solid var(--ink);padding:16px}
+aside h2{font-size:22px;letter-spacing:-.03em;margin-bottom:10px}
+aside li{list-style:none;border-top:1px solid var(--ink);padding:10px 0}
+aside li img{display:block;width:100%;margin-top:8px;aspect-ratio:4/3;object-fit:cover}
+aside h3{font-size:15px;margin-top:6px}
+aside small{opacity:.55;display:block}
+dialog{border:0;background:var(--bg);color:var(--ink);width:100vw;height:100vh;max-width:none;max-height:none;padding:40px 16px;cursor:zoom-out}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+dialog img{max-width:100%;max-height:calc(100% - 30px);min-height:0;object-fit:contain}
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(20px,14vw,220px);align-items:start;padding:40px 20px 24px;font-size:15px}
+footer>span{border-top:1px solid var(--ink);padding-top:10px}
+footer div{display:flex;gap:18px;justify-content:center;padding-top:10px}
+footer svg{display:block;height:24px;width:auto}
+footer a:hover{opacity:.55}
+@media(max-width:700px){footer{grid-template-columns:1fr;gap:14px;text-align:center}footer>span:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+figure.film{grid-column:2/span 2;grid-row:1/span 2;aspect-ratio:auto;container-type:normal}
+figure.film{position:relative}
+.film video{display:block;width:96%;aspect-ratio:16/9;cursor:pointer}
+.film button{position:absolute;padding:8px 16px;background:var(--bg);border:1px solid var(--ink);cursor:pointer}
+.film button[hidden]{display:none}
+figure.film.two{grid-column:1/span 2;grid-row:4/span 2}
+figure.film.three{grid-column:3/span 2;grid-row:6/span 2}
+@media(max-width:700px){figure.film{grid-column:1/-1;grid-row:1}figure.film.two{grid-column:1/-1;grid-row:6}figure.film.three{grid-column:1/-1;grid-row:9}}
+</style>
+<style>@media(max-width:700px){nav{grid-template-columns:repeat(3,1fr);gap:8px 12px}main{padding-top:92px}aside{top:84px;max-height:calc(100vh - 98px)}}</style>
+<style>main[hidden]{display:none}</style>
+<style>/* spotlight the photo under the pointer */
+@media(hover:hover){
+body,nav{transition:background-color .35s}
+figure img,.film video{transition:transform .35s,filter .35s,box-shadow .35s}
+body:has(main figure img:hover){--bg:#eeeeee}
+main:has(figure img:hover) :is(figure img:not(:hover),.film video){filter:brightness(.8)}
+main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+}</style>
+</head><body>
+<nav><button data-k="research">research</button><button data-k="bangers">bangers</button><button data-k="scran">good scran</button><button data-k="flicks">top flicks</button><button data-k="news">famous-ish</button><button data-k="contact">contact me</button></nav>
+
+<style>
+#research{padding:96px 24px 20px;max-width:1280px;margin:0 auto;font-size:16px;line-height:1.55}
+#research[hidden]{display:none}
+#research h1{font-size:34px;letter-spacing:-.03em;margin:12px 0 28px}
+#research article{display:grid;grid-template-columns:2fr 3fr;gap:40px;align-items:center;border-top:1px solid var(--ink);padding:24px 0 48px}
+#research h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin-bottom:6px}
+#research p,#research ul{margin-top:12px}
+#research li{margin-left:18px}
+#research .ref{font-size:13px;margin-top:0}
+#research .clip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#research .clip video{width:100%}
+@media(max-width:800px){#research{padding:104px 14px 20px}#research article{grid-template-columns:1fr;gap:18px}}
+</style>
+<section id="research" hidden>
+<a href="#" id="back">← back to the photos</a>
+<h1>research</h1>
+<article>
+<div>
+<h2>Why does a drying drop leave a ring?</h2>
+<p class="ref">Further insights into patterns from drying particle laden sessile drops · Langmuir, 2021</p>
+<p>Think of a coffee stain. As a drop dries, liquid flows to its edge and carries particles there. I dried very dilute drops containing tiny plastic beads (3, 5 and 10 µm wide) and watched them under a microscope.</p>
+<ul>
+<li>More beads, or bigger ones, turn a one-bead-thick ring into a stacked one.</li>
+<li>3 and 5 µm beads pack neatly in the ring.</li>
+<li>With 10 µm beads, gravity matters: the coffee ring can vanish, leaving an even spread or a web-like network.</li>
+<li>Right at the end the beads rush to the edge, yet still line up in order.</li>
+</ul>
+<p><a href="https://doi.org/10.1021/acs.langmuir.1c00512" target="_blank" rel="noopener">Read the paper ↗</a></p>
+</div>
+<div class="film clip">
+<video src="p/ring.mp4" poster="p/ring.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of beads building a ring at the edge of a drying drop, beside a graph of ring width"></video><button type="button">▶ play</button>
+<p class="ref">Left: beads piling up at the drop’s edge. Right: ring width over drying time, slow at first, then a sudden rush. Supporting movie, Langmuir 2021.</p>
+</div>
+</article>
+<article>
+<div>
+<h2>The ring that creeps back inwards</h2>
+<p class="ref">An experimental and theoretical study of the inward particle drift in contact line deposits · Soft Matter, 2022</p>
+<p>Particles flow out to the edge, but the story doesn’t end there. As the water surface comes down, it can drag the ring back towards the middle.</p>
+<p>Using experiments and a model, we looked at how bead size, bead concentration and how well water wets the surface change this drift. It also suggests a new way to estimate the friction between a bead and the surface.</p>
+<p><a href="https://doi.org/10.1039/d2sm00142j" target="_blank" rel="noopener">Read the paper ↗</a></p>
+</div>
+<div class="film clip">
+<video src="p/drift.mp4" poster="p/drift.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of a ring of beads drifting inwards as a drop dries, with a close-up of the edge and a graph of drift distance"></video><button type="button">▶ play</button>
+<p class="ref">Left: the edge of the drying drop. Top right: a close-up of the ring moving away from where the edge started. Bottom right: how far it has drifted over time. Supporting movie, Soft Matter 2022.</p>
+</div>
+</article>
+<article>
+<div>
+<h2>A protein that switches jobs when things turn sour</h2>
+<p class="ref">The Integration Host Factor is a pH-responsive protein that switches from DNA bending to DNA bridging in acidic biofilm-like conditions · arXiv preprint, 2026</p>
+<p>Bacteria use a protein called IHF to pack up their DNA by bending it sharply. IHF also helps hold biofilms together, which is odd for something that bends DNA. Biofilms can be acidic, so we asked what acid does to it.</p>
+<ul>
+<li>Simulations: in acid, parts of IHF pick up positive charge.</li>
+<li>Optical tweezers: at pH 5.5 and below, IHF ties DNA into bridges that have to be pulled apart.</li>
+<li>Tracking tiny beads: IHF makes a crowded DNA solution runnier at neutral pH, and thicker at pH 4.5.</li>
+</ul>
+<p><a href="https://arxiv.org/abs/2603.03466" target="_blank" rel="noopener">Read the paper ↗</a></p>
+</div>
+<div class="film clip">
+<video src="p/ihf.mp4" poster="p/ihf.jpg" muted loop playsinline preload="none" aria-label="Animation: at neutral pH in a cell, IHF kinks DNA. In an acidic biofilm, IHF gains positive charges and bridges two DNA strands"></video><button type="button">▶ play</button>
+<p class="ref">IHF kinks DNA in the cell, and bridges DNA in an acidic biofilm. Schematic, not to scale.</p>
+</div>
+</article>
+<p><a href="https://scholar.google.com/citations?user=d15hHIcAAAAJ&hl=en" target="_blank" rel="noopener">All my papers on Google Scholar ↗</a></p>
+</section>
+<main><figure class="film"><video src="p/film.mp4" poster="p/film.jpg" muted loop playsinline preload="auto" aria-label="Drone film of Edinburgh at sunset"></video><button type="button">▶ play</button></figure><figure class="film two"><video src="p/film2.mp4" poster="p/film2.jpg" muted loop playsinline preload="none" aria-label="Drone film of the Scottish Highlands"></video><button type="button">▶ play</button></figure><figure class="film three"><video src="p/film3.mp4" poster="p/film3.jpg" muted loop playsinline preload="none" aria-label="Drone film of snowy Edinburgh"></video><button type="button">▶ play</button></figure></main>
+<!-- icons: Font Awesome Free, CC BY 4.0 -->
+<footer><span></span><div><a href="https://www.youtube.com/@dineshparthasarathy2220" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a><a href="https://www.instagram.com/dinesh.chillin/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a href="https://boxd.it/3vIM9" target="_blank" rel="noopener" aria-label="Letterboxd" title="Letterboxd"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M521.3 128C586.9 128 640 181.1 640 246.6s-53.1 118.6-118.7 118.6c-42.5 0-79.7-22.3-100.7-55.8c11.4-18.2 18-39.7 18-62.8s-6.6-44.6-18-62.8l0 0 .8-1.2c20.8-32.3 56.8-53.9 97.9-54.6l2 0zM320 128c42.5 0 79.7 22.3 100.7 55.8c-11.4 18.2-18 39.7-18 62.8s6.6 44.6 18 62.8l0 0-.8 1.2c-20.8 32.3-56.8 53.9-97.9 54.6l-2 0c-42.5 0-79.7-22.3-100.7-55.8c11.4-18.2 18-39.7 18-62.8s-6.6-44.6-18-62.8l0 0 .8-1.2c20.8-32.3 56.8-53.9 97.9-54.6l2 0zm-201.3 0c42.5 0 79.7 22.3 100.7 55.8c-11.4 18.2-18 39.7-18 62.8s6.6 44.6 18 62.8l0 0-.8 1.2c-20.8 32.3-56.8 53.9-97.9 54.6l-2 0C53.1 365.1 0 312.1 0 246.6S53.1 128 118.7 128z"/></svg></a></div><span>© 2026 Dinesh Parthasarathy</span></footer>
+<aside hidden></aside>
+<dialog><img alt=""><p></p></dialog>
+<script>
+// EDIT YOUR LINKS HERE: [title, note, url, photo]. Leave url empty until you have it.
+const MENU={
+ flicks:[["My top 100 movies of all time","on IMDb","https://www.imdb.com/list/ls080498064/?ref_=uspf_t_1"]],
+ news:[["I made the news, ahaha","my backpack got nicked · Edinburgh Live","https://www.edinburghlive.co.uk/news/edinburgh-news/edinburgh-students-quest-find-stolen-31884861"],['published by National Geographic, no biggie','a roller blading race in Chennai · May 2018','https://x.com/NatGeo/status/997265587834306561']],
+ contact:[["Email me","dineshiitm.mds@gmail.com","mailto:dineshiitm.mds@gmail.com"]],
+ research:[["Google Scholar","my papers","https://scholar.google.com/citations?user=d15hHIcAAAAJ&hl=en"]],
+ bangers:[["full send sets"], ["Rooftop Live (Arun's Roof, London)", "Fred again..", "https://www.youtube.com/watch?v=6MAzUT1YhWE&t=4170s"], ["alpine house therapy", "Chris Luno", "https://www.youtube.com/watch?v=MdmRadVnVlw&t=891s"], ["SYBER: 008", "Baby J b2b Tye Turner", "https://www.youtube.com/watch?v=vUmcB09Qvq4&t=2459s"], ["Boiler Room: London", "Fred again..", "https://www.youtube.com/watch?v=c0-hvjV2A5Y&t=672s"], ["easy does it"], ["Live in Hakuba (Full Set)", "Diplo", "https://www.youtube.com/watch?v=qQjlbqzb654&t=3301s"], ["The mystery one", "no title, just vibes", "https://www.youtube.com/watch?v=l-vSSYEuO88&t=1897s"], ["Sunday Morning DJ set @ Le Ninety", "Mike Clay", "https://www.youtube.com/watch?v=XxH7-HBrJAE&list=PLIiiFxDrdxec&index=7"], ["Tuesday night at the snooker club…", "Barry Can't Swim", "https://www.youtube.com/watch?v=py9BXXNxjUI&list=PLIiiFxDrdxec&index=8"]],
+ scran:[["Chilli cheese fries","BrassMonkey, Grange · 9/10","","p/fries.jpg"],
+  ["Chicken n rice","Pepe's Piri Piri · 9/10",""],
+  ["Big Kentucky burger + Ferrero Rocher milkshake","Chilo's · 8.7/10",""],
+  ["The meal","Chennai Marina · 9/10","","p/marina.jpg"]]
+};
+const PHOTOS=[["01", "Baby macaque on a branch", 1.5],["02", "Cyclists in morning light", 1.501],["24", "A child laughing, covered in Holi colours", 1.5],["03", "Holi portrait in pink powder", 1.5],["04", "Three macaques sitting together", 1.5],["22", "People watching a rocket launch from the shore", 1.5],["29", "People walking past lit galleries in Edinburgh at dusk", 0.75],["05", "Hampi temple complex from above", 1.686],["06", "Silhouettes walking in fog", 1.5],["23", "Sparks flying from a roadside corn stall at night", 1.674],["07", "Yawning macaque", 1.407],["08", "Light trails on a night road", 1.5],["30", "The Scott Monument statue framed against a clock tower", 0.75],["21", "Full moon against a black sky", 1.243],["09", "Deer crossing a shaded road", 1.5],["26", "A baby monkey lying on a stone ledge", 1.529],["10", "Langur portrait", 1.267],["11", "Temple gateway at Hampi", 1.5],["32", "A green valley under a blue sky with the sea beyond", 1.333],["12", "Macaques embracing by a banyan", 1.5],["13", "Salisbury Crags, Edinburgh", 1.333],["25", "A monkey carrying its baby across a road", 1.851],["14", "Half moon through branches", 1.5],["15", "Visitors on stone steps under storm clouds", 1.5],["31", "A library building lit up at night", 0.75],["16", "Birds in flight", 1.5],["17", "Macaques and infant on a road", 1.5],["27", "Carved temple pillars under storm clouds", 1.613],["18", "Stone linga in a shrine", 1.616],["19", "Couple walking, cyclist passing", 1.5],["28", "Silhouettes of two monkeys on a beam", 1.5],["20", "People sitting along a temple roof", 1.5]];
+const $=s=>document.querySelector(s),main=$('main'),panel=$('aside'),box=$('dialog');
+const SIZES=[.94,.86,.92,.88,.94,.84,.9];
+function put(img,p){img.src=`p/${p[0]}s.jpg`;img.alt=p[1];img.dataset.id=p[0];img.style.setProperty('--r',p[2]);}
+const tiles=PHOTOS.map((p,i)=>{const f=document.createElement('figure'),m=new Image();m.tabIndex=0;m.style.setProperty('--s',SIZES[i%7]);put(m,p);
+ const open=()=>{const q=PHOTOS.find(x=>x[0]===m.dataset.id);box.querySelector('img').src=`p/${q[0]}l.jpg`;box.querySelector('img').alt=q[1];box.querySelector('p').textContent=q[1];box.showModal();};
+ m.onclick=open;m.onkeydown=e=>{if(e.key==='Enter')open()};if(p[2]<1)f.className='tall';f.append(m);main.append(f);return m;});
+box.onclick=()=>box.close();
+let cur=null;
+function show(k){cur=k;panel.hidden=!k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.k===k));
+ if(!k)return;panel.replaceChildren(Object.assign(document.createElement('h2'),{textContent:{scran:'good scran, atm',flicks:'top flicks',news:'famous-ish'}[k]||k}));
+ const u=document.createElement('ul');for(const[t,n,url,pic]of MENU[k]){const li=document.createElement('li');if(!n){li.append(Object.assign(document.createElement('h3'),{textContent:t}));u.append(li);continue}
+ li.append(url?Object.assign(document.createElement('a'),{href:url,target:url.startsWith('http')?'_blank':'_self',rel:'noopener',textContent:t+' ↗'}):t,Object.assign(document.createElement('small'),{textContent:n}));if(pic)li.append(Object.assign(document.createElement('img'),{src:pic,alt:t}));u.append(li)}panel.append(u);}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k==='research'){show(null);location.hash=location.hash==='#research'?'':'research';return}show(cur===b.dataset.k?null:b.dataset.k)});
+function route(){const r=location.hash==='#research';$('#research').hidden=!r;main.hidden=r;$('[data-k=research]').style.borderTopWidth=r?'4px':'';scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
+</script><script>document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),btn=f.querySelector('button'),file=v.getAttribute('src');
+v.muted=true;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=()=>v.play().catch(()=>{});
+v.onplaying=()=>btn.hidden=true;
+v.onpause=()=>btn.hidden=false;
+let tried=false;
+// some browsers will not stream the file directly, so load it whole and play from memory
+const fallback=()=>{if(tried)return;tried=true;setTimeout(()=>{if(v.readyState>=3)return;fetch(file).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));play()}).catch(()=>{btn.textContent='video could not load';btn.hidden=false})},8000)};
+const start=()=>{play();fallback()};
+btn.onclick=start;v.onclick=()=>v.paused?start():v.pause();
+// play only while on screen
+if(!still)new IntersectionObserver(([e])=>e.isIntersecting?start():v.pause(),{threshold:.25}).observe(v)})</script><div id="pointer" aria-hidden="true" hidden></div>
+<style>nav button.iconic{cursor:none}#pointer{position:fixed;left:0;top:0;z-index:20;pointer-events:none;font:28px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;translate:-50% -50%}#pointer[hidden]{display:none}</style>
+<script>// a themed mouse pointer for each menu item: the icon is drawn by the page and follows the mouse
+{const tip=document.getElementById('pointer');
+for(const[k,icon]of Object.entries({research:'🔬',bangers:'🎧',scran:'🍜',flicks:'🎬',news:'📰',contact:'📧'})){
+ const b=document.querySelector(`nav [data-k=${k}]`);
+ const follow=e=>{if(e.pointerType!=='mouse')return;b.classList.add('iconic');tip.textContent=icon;tip.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;tip.hidden=false};
+ b.addEventListener('pointerenter',follow);b.addEventListener('pointermove',follow);
+ b.addEventListener('pointerleave',()=>tip.hidden=true)}}</script></body></html>
