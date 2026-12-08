@@ -35,9 +35,7 @@ footer a:hover{opacity:.55}
 </style><style>
 figure.film{grid-column:2/span 2;grid-row:1/span 2;aspect-ratio:auto;container-type:normal}
 figure.film{position:relative}
-.film video{display:block;width:96%;aspect-ratio:16/9}.film.clip video{cursor:pointer}
-.film button{position:absolute;padding:8px 16px;background:var(--bg);border:1px solid var(--ink);cursor:pointer}
-.film button[hidden]{display:none}
+.film video{display:block;width:96%;aspect-ratio:16/9}
 figure.film.two{grid-column:1/span 2;grid-row:4/span 2}
 figure.film.three{grid-column:3/span 2;grid-row:6/span 2}
 @media(max-width:700px){figure.film{grid-column:1/-1;grid-row:1}figure.film.two{grid-column:1/-1;grid-row:6}figure.film.three{grid-column:1/-1;grid-row:9}}
@@ -86,7 +84,7 @@ main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shad
 <p><a href="https://doi.org/10.1021/acs.langmuir.1c00512" target="_blank" rel="noopener">Read the paper ↗</a></p>
 </div>
 <div class="film clip">
-<video src="p/ring.mp4" poster="p/ring.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of beads building a ring at the edge of a drying drop, beside a graph of ring width"></video><button type="button">▶ play</button>
+<video src="p/ring.mp4" poster="p/ring.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of beads building a ring at the edge of a drying drop, beside a graph of ring width"></video>
 <p class="ref">Left: beads piling up at the drop’s edge. Right: ring width over drying time, slow at first, then a sudden rush. Supporting movie, Langmuir 2021.</p>
 </div>
 </article>
@@ -99,7 +97,7 @@ main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shad
 <p><a href="https://doi.org/10.1039/d2sm00142j" target="_blank" rel="noopener">Read the paper ↗</a></p>
 </div>
 <div class="film clip">
-<video src="p/drift.mp4" poster="p/drift.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of a ring of beads drifting inwards as a drop dries, with a close-up of the edge and a graph of drift distance"></video><button type="button">▶ play</button>
+<video src="p/drift.mp4" poster="p/drift.jpg" muted loop playsinline preload="none" aria-label="Microscope movie of a ring of beads drifting inwards as a drop dries, with a close-up of the edge and a graph of drift distance"></video>
 <p class="ref">Left: the edge of the drying drop. Top right: a close-up of the ring moving away from where the edge started. Bottom right: how far it has drifted over time. Supporting movie, Soft Matter 2022.</p>
 </div>
 </article>
@@ -116,7 +114,7 @@ main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shad
 <p><a href="https://arxiv.org/abs/2603.03466" target="_blank" rel="noopener">Read the paper ↗</a></p>
 </div>
 <div class="film clip">
-<video src="p/ihf.mp4" poster="p/ihf.jpg" muted loop playsinline preload="none" aria-label="Animation: at neutral pH in a cell, IHF kinks DNA. In an acidic biofilm, IHF gains positive charges and bridges two DNA strands"></video><button type="button">▶ play</button>
+<video src="p/ihf.mp4" poster="p/ihf.jpg" muted loop playsinline preload="none" aria-label="Animation: at neutral pH in a cell, IHF kinks DNA. In an acidic biofilm, IHF gains positive charges and bridges two DNA strands"></video>
 <p class="ref">IHF kinks DNA in the cell, and bridges DNA in an acidic biofilm. Schematic, not to scale.</p>
 </div>
 </article>
@@ -157,29 +155,18 @@ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k==
 function route(){const r=location.hash==='#research';$('#research').hidden=!r;main.hidden=r;$('[data-k=research]').style.borderTopWidth=r?'4px':'';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
-</script><script>document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),btn=f.querySelector('button'),file=v.getAttribute('src');
+</script><script>document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),file=v.getAttribute('src');
+// all videos: always playing, looped. Hidden ones (other view) wait until shown
 v.muted=true;
-if(f.tagName==='FIGURE'){ // homepage films: always playing, looped
- const go=()=>v.play().catch(()=>{});
- go();v.addEventListener('canplay',go);
- new IntersectionObserver(([e])=>e.isIntersecting&&go()).observe(v);
- // if the browser holds autoplay back (e.g. Low Power Mode), start on the first touch or click
- ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,go,{passive:true}));
- document.addEventListener('visibilitychange',()=>document.hidden||go());
- // some browsers will not stream the file directly, so load it whole and play from memory
- setTimeout(()=>{if(v.readyState>=2)return;fetch(file).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>{v.src=URL.createObjectURL(new Blob([x],{type:'video/mp4'}));go()}).catch(()=>{})},8000);
- return}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const play=()=>v.play().catch(()=>{});
-v.onplaying=()=>btn.hidden=true;
-v.onpause=()=>btn.hidden=false;
 let tried=false;
-// some browsers will not stream the file directly, so load it whole and play from memory
-const fallback=()=>{if(tried)return;tried=true;setTimeout(()=>{if(v.readyState>=3)return;fetch(file).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));play()}).catch(()=>{btn.textContent='video could not load';btn.hidden=false})},8000)};
-const start=()=>{play();fallback()};
-btn.onclick=start;v.onclick=()=>v.paused?start():v.pause();
-// play only while on screen
-if(!still)new IntersectionObserver(([e])=>e.isIntersecting?start():v.pause(),{threshold:.25}).observe(v)})</script><div id="pointer" aria-hidden="true" hidden></div>
+const go=()=>{if(!v.offsetParent)return;v.play().catch(()=>{});
+ // some browsers will not stream the file directly, so load it whole and play from memory
+ if(tried)return;tried=true;setTimeout(()=>{if(v.readyState>=2)return;fetch(file).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>{v.src=URL.createObjectURL(new Blob([x],{type:'video/mp4'}));v.play().catch(()=>{})}).catch(()=>{})},8000)};
+go();v.addEventListener('canplay',go);
+new IntersectionObserver(([e])=>e.isIntersecting&&go()).observe(v);
+// if the browser holds autoplay back (e.g. Low Power Mode), start on the first touch or click
+['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,go,{passive:true}));
+document.addEventListener('visibilitychange',()=>document.hidden||go())})</script><div id="pointer" aria-hidden="true" hidden></div>
 <style>nav button.iconic{cursor:none}#pointer{position:fixed;left:0;top:0;z-index:20;pointer-events:none;font:28px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;translate:-50% -50%}#pointer[hidden]{display:none}</style>
 <script>// a themed mouse pointer for each menu item: the icon is drawn by the page and follows the mouse
 {const tip=document.getElementById('pointer');
