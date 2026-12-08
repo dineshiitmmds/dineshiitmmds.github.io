@@ -51,6 +51,7 @@ main:has(figure img:hover) :is(figure img:not(:hover),.film video){filter:bright
 main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shadow:0 10px 30px rgba(0,0,0,.22)}
 }</style>
 <style>:root{--menu:clamp(20px,1.45vw,33px)}nav button{font-size:var(--menu)}main{padding-top:calc(46px + 1.4 * var(--menu))}aside{top:calc(35px + 1.4 * var(--menu))}@media(max-width:700px){:root{--menu:17px}main{padding-top:108px}aside{top:98px;max-height:calc(100vh - 112px)}}</style>
+<style>video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}</style>
 </head><body>
 <nav><button data-k="research">research</button><button data-k="bangers">bangers</button><button data-k="scran">good scran</button><button data-k="flicks">top flicks</button><button data-k="news">famous-ish</button><button data-k="contact">contact me</button></nav>
 
