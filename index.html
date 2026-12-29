@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.4 'LM Roman',Georgia,serif}
 button,a{font:inherit;color:inherit}
-nav{position:fixed;inset:0 0 auto 0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:16px 10px 12px;background:var(--bg)}
+nav{position:fixed;inset:0 0 auto 0;z-index:5;display:grid;grid-template-columns:repeat(7,1fr);gap:16px;padding:16px 10px 12px;background:var(--bg)}
 nav button{background:none;border:0;border-top:1px solid var(--ink);padding-top:5px;text-align:left;cursor:pointer}
 nav button:hover,nav button[aria-expanded=true]{border-top-width:4px;padding-top:2px}
 main{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:20px;padding:60px 20px;overflow:hidden;align-items:center;grid-auto-flow:row dense}
@@ -42,7 +42,7 @@ figure.film.two{grid-column:1/span 2;grid-row:4/span 2}
 figure.film.three{grid-column:3/span 2;grid-row:6/span 2}
 @media(max-width:700px){figure.film{grid-column:1/-1;grid-row:1}figure.film.two{grid-column:1/-1;grid-row:6}figure.film.three{grid-column:1/-1;grid-row:9}}
 </style>
-<style>@media(max-width:700px){nav{grid-template-columns:repeat(3,1fr);gap:8px 12px}main{padding-top:92px}aside{top:84px;max-height:calc(100vh - 98px)}}</style>
+<style>@media(max-width:700px){nav{grid-template-columns:repeat(4,1fr);gap:8px 12px}main{padding-top:92px}aside{top:84px;max-height:calc(100vh - 98px)}}</style>
 <style>main[hidden]{display:none}</style>
 <style>/* spotlight the photo under the pointer */
 @media(hover:hover){
@@ -57,7 +57,7 @@ main figure img:hover{position:relative;z-index:2;transform:scale(1.08);box-shad
 <style>figure.film.four{grid-column:3;grid-row:10/span 3}.film.four video{aspect-ratio:9/16;width:90%}figure.film.five{grid-column:1/span 2;grid-row:14/span 2}@media(max-width:700px){figure.tall{aspect-ratio:3/4}figure.film.four{grid-column:1/-1;grid-row:14;justify-self:center;width:60%}.film.four video{width:100%}figure.film.five{grid-column:1/-1;grid-row:20}}</style>
 <style>figure.film.six{grid-column:2;grid-row:17/span 3}.film.six video{aspect-ratio:9/16;width:90%}@media(max-width:700px){figure.film.six{grid-column:1/-1;grid-row:17;justify-self:center;width:60%}.film.six video{width:100%}}</style>
 </head><body>
-<nav><button data-k="research">research</button><button data-k="bangers">bangers</button><button data-k="scran">good scran</button><button data-k="flicks">top flicks</button><button data-k="news">famous-ish</button><button data-k="contact">contact me</button></nav>
+<nav><button data-k="research">research</button><button data-k="bangers">bangers</button><button data-k="scran">good scran</button><button data-k="kitchen">stove on</button><button data-k="flicks">top flicks</button><button data-k="news">famous-ish</button><button data-k="contact">contact me</button></nav>
 
 <style>
 #research{padding:96px 24px 20px;max-width:1280px;margin:0 auto;font-size:16px;line-height:1.55}
@@ -138,6 +138,7 @@ const MENU={
  contact:[["Email me","dineshiitm.mds@gmail.com","mailto:dineshiitm.mds@gmail.com"]],
  research:[["Google Scholar","my papers","https://scholar.google.com/citations?user=d15hHIcAAAAJ&hl=en"]],
  bangers:[["full send sets"], ["Rooftop Live (Arun's Roof, London)", "Fred again..", "https://www.youtube.com/watch?v=6MAzUT1YhWE&t=4170s"], ["alpine house therapy", "Chris Luno", "https://www.youtube.com/watch?v=MdmRadVnVlw&t=891s"], ["SYBER: 008", "Baby J b2b Tye Turner", "https://www.youtube.com/watch?v=vUmcB09Qvq4&t=2459s"], ["Boiler Room: London", "Fred again..", "https://www.youtube.com/watch?v=c0-hvjV2A5Y&t=672s"], ["easy does it"], ["Live in Hakuba (Full Set)", "Diplo", "https://www.youtube.com/watch?v=qQjlbqzb654&t=3301s"], ["The mystery one", "no title, just vibes", "https://www.youtube.com/watch?v=l-vSSYEuO88&t=1897s"], ["Sunday Morning DJ set @ Le Ninety", "Mike Clay", "https://www.youtube.com/watch?v=XxH7-HBrJAE&list=PLIiiFxDrdxec&index=7"], ["Tuesday night at the snooker club…", "Barry Can't Swim", "https://www.youtube.com/watch?v=py9BXXNxjUI&list=PLIiiFxDrdxec&index=8"]],
+ kitchen:[["Onion pakoda","recipe PDF · serves about 6","p/recipe-onion-pakoda.pdf","p/recipe-onion-pakoda.jpg"],["Chicken dum biryani","recipe PDF · serves 4–5","p/recipe-chicken-dum-biryani.pdf","p/recipe-chicken-dum-biryani.jpg"]],
  scran:[["Chilli cheese fries","BrassMonkey, Grange · 9/10","","p/fries.jpg"],
   ["Chicken n rice","Pepe's Piri Piri · 9/10",""],
   ["Big Kentucky burger + Ferrero Rocher milkshake","Chilo's · 8.7/10",""],
@@ -153,7 +154,7 @@ const tiles=PHOTOS.map((p,i)=>{const f=document.createElement('figure'),m=new Im
 box.onclick=()=>box.close();
 let cur=null;
 function show(k){cur=k;panel.hidden=!k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.k===k));
- if(!k)return;panel.replaceChildren(Object.assign(document.createElement('h2'),{textContent:{scran:'good scran, atm',flicks:'top flicks',news:'famous-ish'}[k]||k}));
+ if(!k)return;panel.replaceChildren(Object.assign(document.createElement('h2'),{textContent:{kitchen:'stove on, recipes',scran:'good scran, atm',flicks:'top flicks',news:'famous-ish'}[k]||k}));
  const u=document.createElement('ul');for(const[t,n,url,pic]of MENU[k]){const li=document.createElement('li');if(!n){li.append(Object.assign(document.createElement('h3'),{textContent:t}));u.append(li);continue}
  li.append(url?Object.assign(document.createElement('a'),{href:url,target:url.startsWith('http')?'_blank':'_self',rel:'noopener',textContent:t+' ↗'}):t,Object.assign(document.createElement('small'),{textContent:n}));if(pic)li.append(Object.assign(document.createElement('img'),{src:pic,alt:t}));u.append(li)}panel.append(u);}
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k==='research'){show(null);location.hash=location.hash==='#research'?'':'research';return}show(cur===b.dataset.k?null:b.dataset.k)});
@@ -176,7 +177,7 @@ document.addEventListener('visibilitychange',()=>document.hidden||kick())})</scr
 <style>nav button.iconic{cursor:none}#pointer{position:fixed;left:0;top:0;z-index:20;pointer-events:none;font:28px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;translate:-50% -50%}#pointer[hidden]{display:none}</style>
 <script>// a themed mouse pointer for each menu item: the icon is drawn by the page and follows the mouse
 {const tip=document.getElementById('pointer');
-for(const[k,icon]of Object.entries({research:'🔬',bangers:'🎧',scran:'🍜',flicks:'🎬',news:'📰',contact:'📧'})){
+for(const[k,icon]of Object.entries({research:'🔬',bangers:'🎧',scran:'🍜',kitchen:'👨‍🍳',flicks:'🎬',news:'📰',contact:'📧'})){
  const b=document.querySelector(`nav [data-k=${k}]`);
  const follow=e=>{if(e.pointerType!=='mouse')return;b.classList.add('iconic');tip.textContent=icon;tip.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;tip.hidden=false};
  b.addEventListener('pointerenter',follow);b.addEventListener('pointermove',follow);
